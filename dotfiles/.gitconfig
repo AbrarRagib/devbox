@@ -1,0 +1,98 @@
+[user]
+	name  = Your Name
+	email = you@example.com
+
+[core]
+	editor     = vim
+	autocrlf   = input
+	whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
+
+[init]
+	defaultBranch = main
+
+[push]
+	default       = current
+	autoSetupRemote = true
+
+[pull]
+	rebase = true
+
+[rebase]
+	autoStash = true
+
+[fetch]
+	prune = true
+
+[diff]
+	algorithm      = histogram
+	colorMoved     = zebra
+	mnemonicPrefix = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[log]
+	date = iso
+
+[color]
+	ui = auto
+
+[color "branch"]
+	current  = yellow reverse
+	local    = yellow
+	remote   = green
+
+[color "diff"]
+	meta       = yellow bold
+	frag       = magenta bold
+	old        = red bold
+	new        = green bold
+	whitespace = red reverse
+
+[color "status"]
+	added     = green
+	changed   = yellow
+	untracked = red
+
+# ─── Aliases ──────────────────────────────────────────────────────────────────
+
+[alias]
+	# Pretty log
+	lg  = log --graph --pretty=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --abbrev-commit
+	lga = log --graph --pretty=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --abbrev-commit --all
+
+	# Short status
+	st = status -sb
+
+	# Undo last commit (keep changes staged)
+	undo = reset --soft HEAD~1
+
+	# Amend without editing message
+	amend = commit --amend --no-edit
+
+	# Delete merged branches
+	cleanup = "!git branch --merged main | grep -v 'main\\|\\*' | xargs git branch -d"
+
+	# Show files changed in last commit
+	last = show --stat HEAD
+
+	# Stash only staged changes
+	stash-staged = stash --staged
+
+	# Find commits that touched a file
+	find = log --all --full-history --
+
+	# Show contributors sorted by commit count
+	contributors = shortlog -sn --no-merges
+
+	# Current branch name
+	branch-name = rev-parse --abbrev-ref HEAD
+
+	# Push current branch to origin
+	publish = "!git push -u origin $(git branch-name)"
+
+	# List aliases
+	aliases = config --get-regexp alias
+
+	# Word diff (great for prose)
+	wdiff = diff --word-diff=color
